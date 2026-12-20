@@ -1,0 +1,6 @@
+google-genai
+pydantic
+python-dotenv
+numpy
+rank-bm25
+streamlit

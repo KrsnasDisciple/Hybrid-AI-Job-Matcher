@@ -1,5 +1,5 @@
 # Hybrid AI Job Matcher
-
+[here](https://hybrid-ai-job-matcher.streamlit.app/) 
 A constraint-aware job matching pipeline that separates hard preference enforcement from semantic ranking. Structured user constraints (negations, industry exclusions, company overrides, and conditional unpaid rules) are extracted with Pydantic-validated Gemini outputs, enforced deterministically in SQLite, and ranked via Reciprocal Rank Fusion (RRF) over BM25 and 768-dim normalized embeddings.
 
 ## Architecture

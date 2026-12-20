@@ -70,8 +70,4 @@ python eval.py
 streamlit run app.py
 ```
 
-## Deployment (Streamlit Community Cloud)
 
-1. Push the repository to GitHub (`.env` and `jobs.db` are ignored by `.gitignore`).
-2. Create a new app in Streamlit Community Cloud pointing to `app.py`.
-3. Add `GEMINI_API_KEY = "your_api_key_here"` under **Settings -> Secrets**. On first boot, `app.py` builds `jobs.db` automatically.

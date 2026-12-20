@@ -55,24 +55,28 @@ if st.button("Search Roles", type="primary"):
     if not resume_text.strip() or not user_message.strip():
         st.error("Both profile and preferences are required.")
     else:
-        t0 = time.perf_counter()
+        try:
+            t0 = time.perf_counter()
 
-        with st.spinner("Extracting constraints..."):
-            prefs = extract_preferences(resume_text, user_message)
+            with st.spinner("Extracting constraints..."):
+                prefs = extract_preferences(resume_text, user_message)
 
-        with st.spinner("Filtering and ranking candidates..."):
-            surviving, drops, fail_open = filter_jobs_sql(prefs)
-            query_text = build_query_text(resume_text, prefs)
-            candidates = rank_jobs_hybrid(surviving, query_text, top_k=5)
+            with st.spinner("Filtering and ranking candidates..."):
+                surviving, drops, fail_open = filter_jobs_sql(prefs)
+                query_text = build_query_text(resume_text, prefs)
+                candidates = rank_jobs_hybrid(surviving, query_text, top_k=5)
 
-        rejected = []
-        if include_explanations and len(candidates) > 0:
-            with st.spinner("Generating match explanations..."):
-                matches, rejected = explain_top_jobs(
-                    resume_text, candidates, prefs, fail_open, final_k=3
-                )
-        else:
-            matches = candidates[:3]
+            rejected = []
+            if include_explanations and len(candidates) > 0:
+                with st.spinner("Generating match explanations..."):
+                    matches, rejected = explain_top_jobs(
+                        resume_text, candidates, prefs, fail_open, final_k=3
+                    )
+            else:
+                matches = candidates[:3]
+        except Exception as e:
+            st.error(f"API error: {e}")
+            st.stop()
 
         elapsed = round(time.perf_counter() - t0, 2)
         st.success(f"Completed in {elapsed}s — {len(surviving)} / 30 roles passed hard constraints")
